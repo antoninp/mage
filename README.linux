@@ -45,6 +45,16 @@ NB: if you manage to have OfxOsc compiled and installed within openFrameworks wi
 
 TODO explain file tree for oF and OfxOsc
 
+=== With SuperCollider ===
+
+to use the SuperCollider plug-in:
+
+1. have SuperCollider compiled and installed somewhere (default: /usr/include/supercollider). NB: on linux, we tested with SC version 3.6.6.
+2. ccmake . + set USE_SUPERCOLLIDER to true + rerun config + change value for 
+
+or do all of this directly in the first cmake command-line above, setting -DUSE_SUPERCOLLIDER -DSC_PATH accordingly
+
+NB: MageSC.cpp also needs three headers from Rasmus Dall's Incremental Speech Synthesizer (iss_txt.h, iss_trie.h and iss_dict.h). They are not included here: copy them into examples/supercollider before building.
 
 == Documentation ==
 

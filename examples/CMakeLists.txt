@@ -14,3 +14,8 @@ ADD_SUBDIRECTORY(memorytest)
 ADD_SUBDIRECTORY(puredata)
 # pHTSbatch: generating a testing example as a waveform
 ADD_SUBDIRECTORY(pHTSbatch)
+
+IF(USE_SUPERCOLLIDER)
+	#Supercollider UGen
+	ADD_SUBDIRECTORY(supercollider)
+ENDIF()

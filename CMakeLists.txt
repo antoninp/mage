@@ -23,6 +23,7 @@ ENDIF()
 #build options
 OPTION(BUILD_SHARED_LIBS "Build Shared libraries" ON)
 OPTION(USE_OPENFRAMEWORKS "Build openFrameworks-based apps" OFF)
+OPTION(USE_SUPERCOLLIDER "Build SuperCollider plug-in" OFF)
 
 # OS-SPECIFIC SUBPROJECTS COMPILATION for 64 bits (fix compilation problem on x64 platform). 
 #TODO: check: there is some flag in cmake >= 2.8.9 for this)
@@ -74,6 +75,19 @@ IF(USE_OPENFRAMEWORKS)
 	#specific flags for use with openFrameworks
 	SET(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D_REENTRANT -DOF_USING_GTK -DOF_USING_MPG123 -Wall -fexceptions -march=native -mtune=native -MMD -MP")
 	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_REENTRANT -DOF_USING_GTK -DOF_USING_MPG123 -Wall -fexceptions -march=native -mtune=native -MMD -MP")
+ENDIF()
+
+IF(USE_SUPERCOLLIDER)
+	# this sets path to the supercollider source folder containing "common", "examples", "include", ...
+	IF(NOT SC_PATH)
+		# TODO find a way to install supercollider in /usr/local/something 
+		# and write FindSuperCollider.cmake to avoid this idiotic hardcoded path
+		MESSAGE("*** Path to SuperCollider is undefined. Setting it to /usr/include/supercollider.\r
+*** You can change this either within 'ccmake .' or using 'cmake ../.. -DSC_PATH=/path/to/supercollider'")
+		SET(SC_PATH "/usr/include/supercollider")
+	ENDIF()
+	#specific flags for use with supercollider
+	SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
 ENDIF()
 
 #build the libs
